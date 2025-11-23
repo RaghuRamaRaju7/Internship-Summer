@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSesame Internship - Creative Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1F3A93 0%, #0F1B4D 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px 80px;
+            min-height: 600px;
+            background: linear-gradient(135deg, #1F3A93 0%, #0F1B4D 100%);
+            color: white;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Slide 1: Title */
+        .slide-title {
+            text-align: center;
+        }
+
+        .slide-title h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #00D9FF;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-title h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .slide-title .meta {
+            font-size: 1.1rem;
+            color: #FF6B35;
+            font-weight: 500;
+            margin-top: 40px;
+        }
+
+        /* Slide Content */
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #00D9FF;
+            font-weight: 700;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 15px;
+        }
+
+        .slide p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #E0E0E0;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide li {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            padding-left: 40px;
+            position: relative;
+            color: #E0E0E0;
+        }
+
+        .slide li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #FF6B35;
+            font-size: 1.5rem;
+        }
+
+        /* Slide 5: Concept */
+        .concept-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .concept-header .description {
+            font-size: 1.2rem;
+            color: #00D9FF;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Closing Slide */
+        .closing-content {
+            text-align: center;
+        }
+
+        .closing-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #FF6B35;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 40px;
+            padding: 20px;
+            border-left: 4px solid #00D9FF;
+            border-radius: 5px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #0F1B4D;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #E55A2B;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            color: #00D9FF;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .slide-progress {
+            height: 4px;
+            background: #333;
+        }
+
+        .slide-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B35, #00D9FF);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-title active">
+            <h1>AI, Skills, and My Journey with OpenSesame</h1>
+            <h2>Indukuri Raghu Rama Raju</h2>
+            <div class="meta">Final-year Computer Science Student<br>Software Engineering Intern Candidate, Summer 2026</div>
+        </div>
+
+        <!-- Slide 2: Career Journey -->
+        <div class="slide">
+            <h2>My Career Journey & Why OpenSesame</h2>
+            <p>I am completing my B.Tech in Computer Science at Godavari Institute of Engineering and Technology with a CGPA of 8.62. I have developed strong skills in Core Java, Python, JavaScript, and cloud computing platforms such as AWS.</p>
+            <p>My hands-on AI experience includes developing object detection models using YOLO, building Visual Question Answering systems, and creating Telegram chatbot automation. These projects have deepened my understanding of real-world AI applications.</p>
+            <p>OpenSesame's mission to leverage AI for personalized workforce upskilling aligns perfectly with my career goal to develop AI-powered software that directly improves learning outcomes and employee productivity.</p>
+        </div>
+
+        <!-- Slide 3: Skills -->
+        <div class="slide">
+            <h2>What I Bring to OpenSesame</h2>
+            <ul>
+                <li><strong>AI & Software Development:</strong> Strong foundation in model training, API integrations, and real-world AI project implementation</li>
+                <li><strong>Programming Languages:</strong> Core Java, Python, JavaScript expertise, plus MySQL database management</li>
+                <li><strong>Cloud & DevOps:</strong> Practical experience with AWS EC2, S3, GitHub version control, and cloud infrastructure practices</li>
+                <li><strong>Team Collaboration:</strong> Collaborative mindset with teamwork and iterative coding experience, ready to embrace Extreme Programming workflows</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: AI in Learning -->
+        <div class="slide">
+            <h2>What Excites Me About AI in Learning & Work</h2>
+            <p>I am excited about the potential of AI to create <strong>personalized learning pathways</strong> that adapt to individual skill gaps and learning styles, enabling faster and more targeted professional development.</p>
+            <p><strong>AI-powered multilingual content creation</strong> can democratize access to high-quality training worldwide, making OpenSesame's resources accessible to global workforces.</p>
+            <p><strong>AI-driven analytics and recommendations</strong> can help organizations maintain compliance, identify skill shortages, and continuously develop their workforce's capabilities to stay competitive in rapidly evolving markets.</p>
+        </div>
+
+        <!-- Slide 5: AI Concept -->
+        <div class="slide">
+            <div class="concept-header">
+                <h2>My Concept: AI Skill Path Co-Pilot</h2>
+                <div class="description">An intelligent assistant transforming personalized workforce learning</div>
+            </div>
+            <ul>
+                <li>Learns a learner's current role, existing skills, and career goals through interactive profiling</li>
+                <li>Recommends adaptive, short learning sprints (e.g., 2-week programs) curated from OpenSesame's 60,000+ course catalog</li>
+                <li>Adjusts future recommendations dynamically based on user feedback, quiz performance, and course completion metrics</li>
+                <li>Ensures targeted, measurable skill development aligned with job requirements and organizational needs</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Internship Goals -->
+        <div class="slide">
+            <h2>Internship Growth Goals</h2>
+            <ul>
+                <li><strong>Master OpenSesame's Tech Stack:</strong> TypeScript, React, AWS, Terraform, and CI/CD pipelines for modern SaaS development</li>
+                <li><strong>Build AI-Enabled Features:</strong> Contribute to SaaS features that improve user experience and automate workflows using AI and machine learning</li>
+                <li><strong>Collaborate via Extreme Programming:</strong> Work alongside engineers using pair programming and iterative development to deliver high-quality, production-ready software</li>
+                <li><strong>Deepen DevOps Expertise:</strong> Gain hands-on experience in infrastructure automation, deployment pipelines, and system scalability</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Closing -->
+        <div class="slide closing-content">
+            <h2>Closing & Motivation</h2>
+            <p>I am excited to bring my AI, software development, and cloud computing skills to OpenSesame, contributing to the mission of transforming workforce development through AI-driven, personalized learning.</p>
+            <p>I am passionate about continuous improvement, collaborative problem-solving, and leveraging emerging technologies to create meaningful impact.</p>
+            <div class="tagline">I believe AI can make learning scalable, adaptable, and inclusive for organizations and individuals worldwide.</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="slide-progress">
+            <div class="slide-progress-bar" style="width: 14.28%;"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / 7</span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+            const progress = (currentSlide / totalSlides) * 100;
+            document.querySelector('.slide-progress-bar').style.width = progress + '%';
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
